@@ -1,0 +1,4 @@
+<!-- Tempel di ios/Runner/Info.plist, di dalam <dict> paling luar.
+     Tanpa kunci ini aplikasi ditutup paksa (crash) saat meminta lokasi. -->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>StokKu memakai lokasi perangkat untuk mengisi alamat lokasi penyimpanan barang secara otomatis dan menampilkan jarak ke barang tersebut.</string>

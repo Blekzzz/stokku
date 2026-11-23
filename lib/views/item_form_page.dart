@@ -3,12 +3,20 @@ import 'package:flutter/material.dart';
 import '../models/item.dart';
 import '../utils/format.dart';
 import '../viewmodels/item_viewmodel.dart';
+import '../viewmodels/location_picker_viewmodel.dart';
+import 'widgets/location_section.dart';
 
 /// Form tambah (item == null) atau ubah (item != null).
 class ItemFormPage extends StatefulWidget {
-  const ItemFormPage({super.key, required this.viewModel, this.item});
+  const ItemFormPage({
+    super.key,
+    required this.viewModel,
+    required this.pickerFactory,
+    this.item,
+  });
 
   final ItemViewModel viewModel;
+  final LocationPickerFactory pickerFactory;
   final Item? item;
 
   @override
@@ -22,6 +30,7 @@ class _ItemFormPageState extends State<ItemFormPage> {
   late final TextEditingController _tanggalC;
   late String _kategori;
   late String _status;
+  late final LocationPickerViewModel _picker;
   DateTime? _tanggal;
 
   bool get _isEdit => widget.item != null;
@@ -38,6 +47,7 @@ class _ItemFormPageState extends State<ItemFormPage> {
     );
     _kategori = item?.kategori ?? Item.kategoriList.first;
     _status = item?.status ?? Item.statusList.first;
+    _picker = widget.pickerFactory(item?.lokasi);
   }
 
   @override
@@ -45,6 +55,7 @@ class _ItemFormPageState extends State<ItemFormPage> {
     _namaC.dispose();
     _jumlahC.dispose();
     _tanggalC.dispose();
+    _picker.dispose();
     super.dispose();
   }
 
@@ -72,6 +83,7 @@ class _ItemFormPageState extends State<ItemFormPage> {
       jumlah: int.parse(_jumlahC.text.trim()),
       tanggalMasuk: _tanggal!,
       status: _status,
+      lokasi: _picker.selected,
     );
     if (_isEdit) {
       await widget.viewModel.update(item);
@@ -156,6 +168,8 @@ class _ItemFormPageState extends State<ItemFormPage> {
                       .toList(),
                   onChanged: (v) => setState(() => _status = v!),
                 ),
+                const SizedBox(height: 16),
+                LocationSection(viewModel: _picker),
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: _save,

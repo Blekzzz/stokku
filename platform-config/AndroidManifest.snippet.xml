@@ -1,0 +1,11 @@
+<!-- Tempel di android/app/src/main/AndroidManifest.xml,
+     DI ATAS tag <application> (di dalam <manifest>). -->
+
+<!-- Nominatim butuh internet. Template Flutter hanya menyertakan izin ini
+     di manifest debug/profile, sehingga build RELEASE tanpa baris ini gagal
+     memanggil API. -->
+<uses-permission android:name="android.permission.INTERNET"/>
+
+<!-- Lokasi (GPS): perkiraan + presisi. Izin latar belakang TIDAK diminta. -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>

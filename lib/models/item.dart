@@ -1,4 +1,6 @@
-/// Entitas utama: barang inventaris (6 atribut).
+import 'storage_location.dart';
+
+/// Entitas utama: barang inventaris (6 atribut Tugas 1 + lokasi opsional Tugas 2).
 class Item {
   const Item({
     required this.id,
@@ -7,6 +9,7 @@ class Item {
     required this.jumlah,
     required this.tanggalMasuk,
     required this.status,
+    this.lokasi,
   });
 
   final String id;
@@ -15,6 +18,9 @@ class Item {
   final int jumlah;
   final DateTime tanggalMasuk;
   final String status;
+
+  /// Tugas 2: lokasi penyimpanan (GPS + alamat dari Nominatim). Boleh kosong.
+  final StorageLocation? lokasi;
 
   static const List<String> kategoriList = [
     'Elektronik',
@@ -32,15 +38,23 @@ class Item {
         'jumlah': jumlah,
         'tanggalMasuk': tanggalMasuk.toIso8601String(),
         'status': status,
+        if (lokasi != null) 'lokasi': lokasi!.toJson(),
       };
 
   /// Map (hasil decode JSON) -> Object.
-  factory Item.fromJson(Map<String, dynamic> json) => Item(
-        id: json['id'] as String,
-        nama: json['nama'] as String,
-        kategori: json['kategori'] as String,
-        jumlah: json['jumlah'] as int,
-        tanggalMasuk: DateTime.parse(json['tanggalMasuk'] as String),
-        status: json['status'] as String,
-      );
+  /// Data Tugas 1 (tanpa field `lokasi`) tetap terbaca.
+  factory Item.fromJson(Map<String, dynamic> json) {
+    final rawLokasi = json['lokasi'];
+    return Item(
+      id: json['id'] as String,
+      nama: json['nama'] as String,
+      kategori: json['kategori'] as String,
+      jumlah: json['jumlah'] as int,
+      tanggalMasuk: DateTime.parse(json['tanggalMasuk'] as String),
+      status: json['status'] as String,
+      lokasi: rawLokasi is Map<String, dynamic>
+          ? StorageLocation.fromJson(rawLokasi)
+          : null,
+    );
+  }
 }

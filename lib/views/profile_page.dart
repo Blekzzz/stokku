@@ -14,7 +14,7 @@ class ProfilePage extends StatelessWidget {
   final AuthViewModel authViewModel;
   final ItemViewModel itemViewModel;
 
-    Future<void> _confirmLogout(BuildContext context) async {
+  Future<void> _confirmLogout(BuildContext context) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -67,6 +67,13 @@ class ProfilePage extends StatelessWidget {
                   leading: Icon(Icons.email_outlined),
                   title: Text('Akun'),
                   subtitle: Text(AuthRepository.demoEmail),
+                ),
+                const ListTile(
+                  leading: Icon(Icons.map_outlined),
+                  title: Text('Sumber data alamat'),
+                  subtitle: Text(
+                    'Nominatim / OpenStreetMap © OpenStreetMap contributors',
+                  ),
                 ),
                 ListenableBuilder(
                   listenable: itemViewModel,

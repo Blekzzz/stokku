@@ -17,9 +17,7 @@ class ItemRepository {
     final raw = _prefs.getString(_key);
     if (raw == null || raw.isEmpty) return [];
     final list = jsonDecode(raw) as List<dynamic>;
-    return list
-        .map((e) => Item.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return list.map((e) => Item.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   Future<void> _saveAll(List<Item> items) async {

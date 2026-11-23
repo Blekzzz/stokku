@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/item_viewmodel.dart';
+import '../viewmodels/location_picker_viewmodel.dart';
 import 'item_list_page.dart';
 import 'profile_page.dart';
 
@@ -11,10 +12,12 @@ class HomePage extends StatefulWidget {
     super.key,
     required this.authViewModel,
     required this.itemViewModel,
+    required this.pickerFactory,
   });
 
   final AuthViewModel authViewModel;
   final ItemViewModel itemViewModel;
+  final LocationPickerFactory pickerFactory;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -29,7 +32,10 @@ class _HomePageState extends State<HomePage> {
       body: IndexedStack(
         index: _index,
         children: [
-          ItemListPage(viewModel: widget.itemViewModel),
+          ItemListPage(
+            viewModel: widget.itemViewModel,
+            pickerFactory: widget.pickerFactory,
+          ),
           ProfilePage(
             authViewModel: widget.authViewModel,
             itemViewModel: widget.itemViewModel,
