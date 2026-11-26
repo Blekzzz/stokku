@@ -1,5 +1,3 @@
-/// Lokasi penyimpanan sebuah barang: alamat teks + koordinat.
-/// Bersifat opsional pada [Item] (barang lama tetap valid tanpa lokasi).
 class StorageLocation {
   const StorageLocation({
     required this.alamat,
@@ -19,14 +17,12 @@ class StorageLocation {
         longitude: longitude,
       );
 
-  /// Object -> Map (untuk dijadikan JSON).
   Map<String, dynamic> toJson() => {
         'alamat': alamat,
         'latitude': latitude,
         'longitude': longitude,
       };
 
-  /// Map (hasil decode JSON) -> Object.
   factory StorageLocation.fromJson(Map<String, dynamic> json) =>
       StorageLocation(
         alamat: json['alamat'] as String? ?? '',

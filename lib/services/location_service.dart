@@ -1,11 +1,9 @@
-/// Hasil pemeriksaan izin + layanan lokasi.
 enum LocationAccess { granted, denied, deniedForever, serviceDisabled }
 
 extension LocationAccessX on LocationAccess {
   bool get isGranted => this == LocationAccess.granted;
 }
 
-/// Satu titik koordinat dari GPS.
 class GeoPoint {
   const GeoPoint({
     required this.latitude,
@@ -18,24 +16,16 @@ class GeoPoint {
   final double? accuracyMeters;
 }
 
-/// Kontrak akses lokasi. Plugin dibungkus di sini (seperti ApiClient membungkus
-/// http), sehingga ViewModel dan test tidak bergantung pada plugin.
 abstract class LocationService {
-  /// Memeriksa layanan lokasi dan izin; meminta izin (dialog sistem) bila
-  /// belum pernah ditanyakan. Tidak melempar karena penolakan.
   Future<LocationAccess> ensureAccess();
 
-  /// Posisi saat ini (sekali ambil). Melempar `DeviceException`.
   Future<GeoPoint> getCurrent();
 
-  /// Membuka halaman pengaturan aplikasi (untuk izin ditolak permanen).
   Future<void> openAppSettings();
 
-  /// Membuka pengaturan layanan lokasi (GPS mati).
   Future<void> openLocationSettings();
 }
 
-/// Pesan ramah untuk setiap status akses (kosong bila diizinkan).
 String explainAccess(LocationAccess access) => switch (access) {
       LocationAccess.granted => '',
       LocationAccess.denied =>

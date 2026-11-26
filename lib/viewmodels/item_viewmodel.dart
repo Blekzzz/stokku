@@ -15,8 +15,6 @@ class ItemViewModel extends ChangeNotifier {
   List<Item> _items = [];
   String _query = '';
 
-  // Tugas 2: mode "terdekat" memakai posisi GPS saat ini.
-  // Posisi hanya disimpan di memori dan dibuang saat mode dimatikan.
   GeoPoint? _current;
   bool _nearestMode = false;
   bool _locating = false;
@@ -28,7 +26,6 @@ class ItemViewModel extends ChangeNotifier {
   String? get nearbyMessage => _nearbyMessage;
   LocationAccess? get nearbyAccess => _nearbyAccess;
 
-  /// Jarak (meter) dari posisi saat ini ke lokasi barang; null bila tidak ada.
   double? distanceTo(Item item) {
     final here = _current;
     final lokasi = item.lokasi;
@@ -44,8 +41,6 @@ class ItemViewModel extends ChangeNotifier {
   int _byName(Item a, Item b) =>
       a.nama.toLowerCase().compareTo(b.nama.toLowerCase());
 
-  /// Daftar barang yang sudah difilter pencarian. Urutan: nama, atau
-  /// jarak terdekat (barang tanpa lokasi di akhir) saat mode terdekat aktif.
   List<Item> get items {
     final q = _query.toLowerCase();
     final result = _items
@@ -97,8 +92,6 @@ class ItemViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Menyalakan/mematikan mode terdekat. Saat dinyalakan: izin -> GPS.
-  /// Bila gagal, daftar tetap berurutan nama dan pesan ditampilkan.
   Future<void> toggleNearest() async {
     if (_locating) return;
     if (_nearestMode) {

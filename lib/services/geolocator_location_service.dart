@@ -5,7 +5,6 @@ import 'package:geolocator/geolocator.dart';
 import 'location_service.dart';
 import 'service_exceptions.dart';
 
-/// Implementasi [LocationService] memakai package `geolocator`.
 class GeolocatorLocationService implements LocationService {
   @override
   Future<LocationAccess> ensureAccess() async {
@@ -13,9 +12,9 @@ class GeolocatorLocationService implements LocationService {
       if (!await Geolocator.isLocationServiceEnabled()) {
         return LocationAccess.serviceDisabled;
       }
-      var permission = await Geolocator.checkPermission(); // tanpa dialog
+      var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission(); // dialog sistem
+        permission = await Geolocator.requestPermission();
       }
       return switch (permission) {
         LocationPermission.always ||
@@ -40,7 +39,7 @@ class GeolocatorLocationService implements LocationService {
       final p = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 15), // jangan menunggu selamanya
+          timeLimit: Duration(seconds: 15),
         ),
       );
       return GeoPoint(

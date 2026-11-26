@@ -1,5 +1,3 @@
-/// Satu hasil geocoding dari Nominatim (format `jsonv2`).
-/// Dipakai oleh `/reverse` (satu objek) dan `/search` (daftar objek).
 class GeoPlace {
   const GeoPlace({
     required this.displayName,
@@ -23,9 +21,6 @@ class GeoPlace {
   final String? state;
   final String? postcode;
 
-  /// Alamat ringkas untuk disimpan/ditampilkan, mis.
-  /// "Jalan Danau Tamblingan, Sanur Kauh, Denpasar, Bali".
-  /// Bila rincian alamat tidak ada, dipakai `display_name` penuh.
   String get alamatRingkas {
     final jalan =
         (road != null && houseNumber != null) ? '$road No. $houseNumber' : road;
@@ -34,9 +29,6 @@ class GeoPlace {
     return text.isEmpty ? displayName : text;
   }
 
-  /// Map (hasil decode JSON Nominatim) -> Object.
-  /// Melempar [FormatException]/[TypeError] bila data tidak sesuai;
-  /// service yang membungkusnya menjadi pesan ramah.
   factory GeoPlace.fromJson(Map<String, dynamic> json) {
     final rawAddress = json['address'];
     final parts =
@@ -60,7 +52,6 @@ class GeoPlace {
     );
   }
 
-  /// Nominatim mengirim koordinat sebagai string ("-8.65").
   static double _toDouble(Object? value) {
     if (value is num) return value.toDouble();
     return double.parse(value as String);

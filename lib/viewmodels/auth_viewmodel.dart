@@ -10,7 +10,6 @@ class AuthViewModel extends ChangeNotifier {
 
   bool get isLoggedIn => _isLoggedIn;
 
-  /// Mengembalikan true jika email & kata sandi cocok.
   bool login(String email, String password) {
     _isLoggedIn = _repo.login(email, password);
     notifyListeners();

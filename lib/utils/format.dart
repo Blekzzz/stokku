@@ -1,4 +1,3 @@
-/// Mengubah DateTime menjadi teks dd/MM/yyyy.
 String formatTanggal(DateTime d) {
   final dd = d.day.toString().padLeft(2, '0');
   final mm = d.month.toString().padLeft(2, '0');

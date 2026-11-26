@@ -8,13 +8,6 @@ import '../models/geo_place.dart';
 import 'geocoding_service.dart';
 import 'service_exceptions.dart';
 
-/// Implementasi [GeocodingService] memakai Nominatim (OpenStreetMap).
-///
-/// Mengikuti kebijakan pemakaian layanan publik:
-/// - User-Agent yang mengidentifikasi aplikasi (kontak opsional lewat
-///   `--dart-define=NOMINATIM_CONTACT=email@contoh.com`, tidak ditulis di kode),
-/// - paling banyak 1 request per detik ([minInterval]),
-/// - tanpa key; atribusi "© OpenStreetMap contributors" ditampilkan di UI.
 class NominatimGeocodingService implements GeocodingService {
   NominatimGeocodingService({
     http.Client? client,
@@ -33,7 +26,6 @@ class NominatimGeocodingService implements GeocodingService {
 
   DateTime? _lastRequestAt;
 
-  /// User-Agent aplikasi. Kontak diambil dari `--dart-define` bila ada.
   static String buildUserAgent() {
     const contact = String.fromEnvironment('NOMINATIM_CONTACT');
     const base = 'StokKu/2.0 (Tugas 2 TI253304, ITB STIKOM Bali';
@@ -54,7 +46,6 @@ class NominatimGeocodingService implements GeocodingService {
     if (json is! Map<String, dynamic>) {
       throw const ApiException(ApiErrorKind.badData);
     }
-    // Koordinat di area tanpa data OSM: HTTP 200 dengan {"error": "..."}.
     if (json.containsKey('error')) {
       throw const ApiException(ApiErrorKind.notFound);
     }
@@ -82,7 +73,6 @@ class NominatimGeocodingService implements GeocodingService {
     );
   }
 
-  /// Menjaga jarak antar request minimal [minInterval] (batas 1 req/detik).
   Future<void> _throttle() async {
     final last = _lastRequestAt;
     if (last != null) {
@@ -92,7 +82,6 @@ class NominatimGeocodingService implements GeocodingService {
     _lastRequestAt = DateTime.now();
   }
 
-  /// GET + validasi status + decode JSON. Semua kegagalan menjadi [ApiException].
   Future<Object?> _getJson(Uri uri) async {
     await _throttle();
     final http.Response response;

@@ -1,6 +1,5 @@
 import 'storage_location.dart';
 
-/// Entitas utama: barang inventaris (6 atribut Tugas 1 + lokasi opsional Tugas 2).
 class Item {
   const Item({
     required this.id,
@@ -18,8 +17,6 @@ class Item {
   final int jumlah;
   final DateTime tanggalMasuk;
   final String status;
-
-  /// Tugas 2: lokasi penyimpanan (GPS + alamat dari Nominatim). Boleh kosong.
   final StorageLocation? lokasi;
 
   static const List<String> kategoriList = [
@@ -30,7 +27,6 @@ class Item {
   ];
   static const List<String> statusList = ['Tersedia', 'Dipinjam', 'Rusak'];
 
-  /// Object -> Map (untuk dijadikan JSON).
   Map<String, dynamic> toJson() => {
         'id': id,
         'nama': nama,
@@ -41,8 +37,6 @@ class Item {
         if (lokasi != null) 'lokasi': lokasi!.toJson(),
       };
 
-  /// Map (hasil decode JSON) -> Object.
-  /// Data Tugas 1 (tanpa field `lokasi`) tetap terbaca.
   factory Item.fromJson(Map<String, dynamic> json) {
     final rawLokasi = json['lokasi'];
     return Item(

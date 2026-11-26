@@ -1,4 +1,3 @@
-/// Autentikasi akun demo (autentikasi sungguhan dibahas di P8).
 class AuthRepository {
   static const String demoEmail = 'admin@stokku.com';
   static const String demoPassword = 'admin123';

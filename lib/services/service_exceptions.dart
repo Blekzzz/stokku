@@ -1,4 +1,3 @@
-/// Jenis kegagalan saat memanggil API eksternal (Nominatim).
 enum ApiErrorKind {
   noConnection,
   timeout,
@@ -9,7 +8,6 @@ enum ApiErrorKind {
   notFound,
 }
 
-/// Kegagalan API yang sudah diterjemahkan menjadi pesan ramah.
 class ApiException implements Exception {
   const ApiException(this.kind, {this.statusCode});
 
@@ -36,8 +34,6 @@ class ApiException implements Exception {
   String toString() => 'ApiException($kind, status: $statusCode)';
 }
 
-/// Kegagalan fitur device (GPS) dengan [code] yang stabil untuk logika UI:
-/// `timeout`, `service_disabled`, `denied`, `not_declared`.
 class DeviceException implements Exception {
   const DeviceException(this.message, {required this.code});
 
