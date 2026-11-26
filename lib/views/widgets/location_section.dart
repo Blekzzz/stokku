@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 import '../../viewmodels/location_picker_viewmodel.dart';
 import '../search_address_page.dart';
 
-/// Bagian "Lokasi penyimpanan" pada form barang.
-/// Tombol GPS + alamat otomatis, alternatif cari alamat, dan pesan
-/// ramah untuk setiap cabang kegagalan (izin ditolak, GPS mati, API gagal).
 class LocationSection extends StatefulWidget {
   const LocationSection({super.key, required this.viewModel});
 
@@ -34,7 +31,6 @@ class _LocationSectionState extends State<LocationSection> {
     super.dispose();
   }
 
-  /// Menyamakan kolom alamat dengan state (mis. setelah alamat dari API tiba).
   void _syncAddress() {
     final address = widget.viewModel.selected?.alamat ?? '';
     if (_addressC.text != address) _addressC.text = address;
@@ -149,7 +145,6 @@ class _LocationSectionState extends State<LocationSection> {
   }
 }
 
-/// Pesan kegagalan + tombol aksi yang sesuai penyebabnya.
 class _IssueBanner extends StatelessWidget {
   const _IssueBanner({required this.viewModel, required this.onSearch});
 

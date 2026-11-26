@@ -6,7 +6,6 @@ import '../viewmodels/item_viewmodel.dart';
 import '../viewmodels/location_picker_viewmodel.dart';
 import 'widgets/location_section.dart';
 
-/// Form tambah (item == null) atau ubah (item != null).
 class ItemFormPage extends StatefulWidget {
   const ItemFormPage({
     super.key,

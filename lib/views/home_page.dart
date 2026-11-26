@@ -6,7 +6,6 @@ import '../viewmodels/location_picker_viewmodel.dart';
 import 'item_list_page.dart';
 import 'profile_page.dart';
 
-/// Menu utama dengan 2 tujuan: Data | Profil.
 class HomePage extends StatefulWidget {
   const HomePage({
     super.key,

@@ -16,7 +16,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
 
-  // Perakitan dependency: plugin & API dibungkus Service (lib/services).
   final locationService = GeolocatorLocationService();
   final geocodingService = NominatimGeocodingService();
 

@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/geo_place.dart';
 import '../viewmodels/location_picker_viewmodel.dart';
 
-/// Alternatif saat izin lokasi ditolak: cari alamat (Nominatim /search),
-/// hasilnya berupa daftar kartu untuk dipilih. Pencarian dijalankan saat
-/// tombol/enter ditekan (bukan setiap ketikan) agar sesuai batas 1 req/detik.
 class SearchAddressPage extends StatefulWidget {
   const SearchAddressPage({super.key, required this.viewModel});
 

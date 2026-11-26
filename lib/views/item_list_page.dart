@@ -58,7 +58,6 @@ class ItemListPage extends StatelessWidget {
     );
   }
 
-  /// Membuka titik lokasi di aplikasi peta/browser.
   Future<void> _openMap(BuildContext context, StorageLocation lokasi) async {
     final messenger = ScaffoldMessenger.of(context);
     var opened = false;
@@ -155,7 +154,6 @@ class ItemListPage extends StatelessWidget {
   }
 }
 
-/// Chip "Urutkan terdekat" (GPS) + pesan bila izin ditolak / GPS mati.
 class _NearestBar extends StatelessWidget {
   const _NearestBar({required this.viewModel});
 
